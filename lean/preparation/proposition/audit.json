@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size three satisfies the guard, and the second size is excluded by the stated protocol convention.",
+      "clause": "protocol-domain",
+      "conclusion": "The Lean size guard applies to the pointwise comparison of the two ideal rates at that common size.",
+      "definitions": "The protocol input occupies every mode once, with all photons indistinguishable, which is the ideal input used by the rate formulas.",
+      "dependencies": "The size convention and one photon per input mode are anchored in the protocol section and in the all ones input of Appendix D.",
+      "hypotheses": "The main text explicitly takes the discrete Fourier size to be at least three and excludes size two by the Hong–Ou–Mandel effect.",
+      "nonvacuity": "The paper explicitly discusses the three photon Fourier protocol, which provides an admissible instance.",
+      "quantifiers": "The universal variable is one natural number shared by the numbers of modes and input photons.",
+      "scope_and_credit": "The four source authors specify the ideal protocol setting shared by the main text and the Appendix D comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first allowed size the three terms are three, negative six and nine halves, with prefactor two ninths. Their scaled sum is one third.",
+      "clause": "fourier-closed-form",
+      "conclusion": "The finite sum uses the size minus the index times the negative size to the index, divided by the index factorial, with the prefactor multiplying the entire sum.",
+      "definitions": "The initial factor uses the negative reciprocal of the size raised to the size minus one, multiplied by the factorial of the size minus one.",
+      "dependencies": "The Lean calculation uses rational arithmetic, natural exponents and factorials, and a finite sum. Its embedding into the reals preserves the exact value.",
+      "hypotheses": "The discrete Fourier matrix has constant first row entries of one over the square root of its size and thus meets the theorem's hypothesis.",
+      "nonvacuity": "The range is nonempty and all factorial denominators are positive for each admissible size.",
+      "quantifiers": "The Fourier expression applies at each admissible size and uses exactly the indices from zero up to the size minus one.",
+      "scope_and_credit": "The first part of the heralding rate theorem and its first equation give this finite sum. The same page reports the three photon Fourier value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size three, subtracting one sixth from one and multiplying by four gives ten thirds. Its reciprocal is three tenths.",
+      "clause": "haar-closed-form",
+      "conclusion": "The real expression on the right of the Lean order relation agrees with the dimension ratio evaluated in the second equation of Appendix D.",
+      "definitions": "The average is the probability of a single photon occupying output mode zero from the all ones input. The closed form is the reciprocal of four times one minus the reciprocal of twice the size.",
+      "dependencies": "Appendix D defines the Haar average by an integral and uses the continuous unitary one-design property to evaluate it as a ratio of Fock space dimensions.",
+      "hypotheses": "The number of indistinguishable input photons equals the number of modes, and the input has one photon per mode.",
+      "nonvacuity": "Twice the size is at least six, so the two real denominators in the closed formula are positive.",
+      "quantifiers": "The formula is used at the same admissible size as the Fourier rate, with the unitary already averaged over the normalized Haar distribution.",
+      "scope_and_credit": "The source authors derive the averaged ideal rate in Appendix D and use it as the proposed upper bound for the Fourier rate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One third exceeds three tenths by one thirtieth at size three, so the boundary instance refutes the universal target.",
+      "clause": "same-size-upper-bound",
+      "conclusion": "The positive target asserts that the Fourier rate is less than or equal to the Haar average at each common size, in the direction of the original upper bound.",
+      "definitions": "The left term is the ideal Fourier rate embedded into the real numbers and the right term is the real Haar mean from the appendix.",
+      "dependencies": "The comparison uses the exact rate identities of the source. The boundary disproof follows by exact substitution into those identities.",
+      "hypotheses": "The ideal input and discrete Fourier protocol size convention determine the comparison domain, with size three included.",
+      "nonvacuity": "The guard holds for three, and both probabilities are defined there, making the failed instance mathematically admissible.",
+      "quantifiers": "The comparison is universal over the admissible natural sizes, with the same size used for both protocols.",
+      "scope_and_credit": "The four authors explicitly conjecture the pointwise upper bound in Appendix D. The frozen manuscript records the counterexample obtained from the formulas they supply.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6e9e1e69794de728c6a7eb765b0d7c21c484ef914737644c8f5223ec3cf1131",
+  "repository": "lean4human/L4H-20261211-184959-A1C8-HaarUpperBoundForIdealFourierHeraldingRates",
+  "reviewer_operation": "site-review-A4Spz2Eg9BKOywlAZ35_D1a77UVnjOCwnqRyn4bWNT4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement includes the four authors' full Appendix D same-size comparison of the discrete Fourier ideal rate against the Haar average. The protocol convention in the main text quantifies over all natural sizes at least three. The frozen expression gives both source rates and preserves their non-strict order. The three photon computation in the manuscript is a consequence of the paper's formulas that refutes the positive proposition. The figure illustrates the comparison. The paper gives the Fourier value at size three and the Haar closed form, and leaves the comparison worded as a conjecture.",
+  "source_digest": "2652dea59fc225bd878ed6b05160f088e8bcff8e33b127ed3974903f411e58e8",
+  "target_id": "proposition"
+}

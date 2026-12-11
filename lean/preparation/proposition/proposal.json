@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The size $n$ is an integer with $n\\ge 3$. There are $n$ modes and $n$ indistinguishable input photons, one in each input mode.",
+      "id": "protocol-domain",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nh_n^{\\mathrm{F}}(0)=\\left(-\\frac{1}{n}\\right)^{n-1}(n-1)!\\sum_{t=0}^{n-1}(n-t)\\frac{(-n)^t}{t!},\n\\qquad\nh_n^{\\mathrm{Haar}}(0)=\\frac{1}{4\\left(1-(2n)^{-1}\\right)}.\n$$",
+      "id": "fourier-closed-form",
+      "lean_fragment": "let fourierRate : ℚ :=\n      ((-1 : ℚ) / (n : ℚ)) ^ (n - 1) * (Nat.factorial (n - 1) : ℚ) *\n        Finset.sum (Finset.range n) (fun t =>\n          ((n : ℚ) - (t : ℚ)) * (-(n : ℚ)) ^ t / (Nat.factorial t : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nh_n^{\\mathrm{F}}(0)=\\left(-\\frac{1}{n}\\right)^{n-1}(n-1)!\\sum_{t=0}^{n-1}(n-t)\\frac{(-n)^t}{t!},\n\\qquad\nh_n^{\\mathrm{Haar}}(0)=\\frac{1}{4\\left(1-(2n)^{-1}\\right)}.\n$$",
+      "id": "haar-closed-form",
+      "lean_fragment": "(fourierRate : ℝ) ≤ 1 / (4 * (1 - 1 / (2 * (n : ℝ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The original conjecture asks whether the following upper bound holds.\n\n$$\n\\forall n\\in\\mathbb{N},\\quad n\\ge 3\\ \\Longrightarrow\\ h_n^{\\mathrm{F}}(0)\\le h_n^{\\mathrm{Haar}}(0).\n$$",
+      "id": "same-size-upper-bound",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →\n    let fourierRate : ℚ :=\n      ((-1 : ℚ) / (n : ℚ)) ^ (n - 1) * (Nat.factorial (n - 1) : ℚ) *\n        Finset.sum (Finset.range n) (fun t =>\n          ((n : ℚ) - (t : ℚ)) * (-(n : ℚ)) ^ t / (Nat.factorial t : ℚ))\n    (fourierRate : ℝ) ≤ 1 / (4 * (1 - 1 / (2 * (n : ℝ))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-974531ff131ee4a62a9df4a4f1d2f96633cfa944",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement expresses the conjectured comparison with the two exact rate formulas. Substituting three photons gives a Fourier rate of one third and a Haar mean of three tenths, which refutes the universal bound.",
+      "credit": "Jason Saied, Jeffrey Marshall, Namit Anand, and Eleanor G. Rieffel proposed the comparison in Appendix D of their paper. Their theorem in the heralding rates section gives the Fourier formula, and their appendix derives the Haar mean. The counterexample follows by evaluating those formulas at three photons.",
+      "motivation": "The ideal heralding probability controls the expected photon cost. Comparing the discrete Fourier protocol with the Haar average at the same size tests whether the random unitary average can serve as an upper benchmark.",
+      "statement": "Write $h_n^{\\mathrm{F}}(0)$ for the ideal heralding rate of the discrete Fourier protocol with matrix $F_n$, and $h_n^{\\mathrm{Haar}}(0)$ for the Haar mean ideal heralding rate at the same size. The source gives the two rates in closed form.\n\n$$\nh_n^{\\mathrm{F}}(0)=\\left(-\\frac{1}{n}\\right)^{n-1}(n-1)!\\sum_{t=0}^{n-1}(n-t)\\frac{(-n)^t}{t!},\n\\qquad\nh_n^{\\mathrm{Haar}}(0)=\\frac{1}{4\\left(1-(2n)^{-1}\\right)}.\n$$\n\nThe original conjecture asks whether the following upper bound holds.\n\n$$\n\\forall n\\in\\mathbb{N},\\quad n\\ge 3\\ \\Longrightarrow\\ h_n^{\\mathrm{F}}(0)\\le h_n^{\\mathrm{Haar}}(0).\n$$\n\nAt the first allowed size, $n=3$, these formulas give $h_3^{\\mathrm{F}}(0)=1/3$ and $h_3^{\\mathrm{Haar}}(0)=3/10$. Since $1/3>3/10$, this size refutes the conjecture on the stated domain.",
+      "title": "The Haar upper bound conjecture for ideal Fourier heralding rates"
+    },
+    "zh": {
+      "contribution": "冻结命题以两个精确公式表达原猜想的比较。代入三个光子得到三分之一的傅里叶预示率和十分之三的哈尔平均预示率，据此否证全称上界。",
+      "credit": "杰森·赛义德、杰弗里·马歇尔、纳米特·阿南德和埃莉诺·里费尔在论文附录丁提出这一比较。他们在预示率一节的定理中给出傅里叶公式，并在附录中推导哈尔平均值。三光子反例由这两个公式直接算出。",
+      "motivation": "理想预示概率关系到获得一个预示光子的预期资源成本。比较同一规模的离散傅里叶协议和哈尔平均值，可以检验随机酉矩阵的平均率能否充当上界。",
+      "statement": "记 $h_n^{\\mathrm{F}}(0)$ 为矩阵为 $F_n$ 的离散 Fourier 协议的理想预示率，记 $h_n^{\\mathrm{Haar}}(0)$ 为相同规模下的 Haar 平均理想预示率。原文给出了两种预示率的显式公式。\n\n$$\nh_n^{\\mathrm{F}}(0)=\\left(-\\frac{1}{n}\\right)^{n-1}(n-1)!\\sum_{t=0}^{n-1}(n-t)\\frac{(-n)^t}{t!},\n\\qquad\nh_n^{\\mathrm{Haar}}(0)=\\frac{1}{4\\left(1-(2n)^{-1}\\right)}.\n$$\n\n原作者猜想下列上界成立。\n\n$$\n\\forall n\\in\\mathbb{N},\\quad n\\ge 3\\ \\Longrightarrow\\ h_n^{\\mathrm{F}}(0)\\le h_n^{\\mathrm{Haar}}(0).\n$$\n\n在最小规模 $n=3$ 时，两式分别给出 $h_3^{\\mathrm{F}}(0)=1/3$ 和 $h_3^{\\mathrm{Haar}}(0)=3/10$。由于 $1/3>3/10$，这一规模构成所述范围内的反例。",
+      "title": "Fourier 理想预示率的 Haar 上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-184959-A1C8-HaarUpperBoundForIdealFourierHeraldingRates",
+  "review_scope": {
+    "boundary_cases": "At size three, the Fourier sum is three halves and its prefactor is two ninths. The Fourier rate is one third and the Haar mean is three tenths. Their positive difference is one thirtieth.",
+    "correspondence": {
+      "conclusion": "At every allowed common size, the Fourier ideal heralding probability is asserted to be at most the Haar mean ideal heralding probability. The Lean proposition uses the same non-strict order.",
+      "correspondence": "The Fourier finite sum in the theorem is computed over the rationals and embedded in the reals. The Haar closed form is taken in the reals, and both rates are evaluated at the natural number bound by the same universal quantifier.",
+      "definitions": "An ideal Fourier pattern has one photon in output mode zero and a nonzero transition amplitude from the all ones Fock input. The Haar mean averages the probability of the same single occupancy under normalized Haar measure on the underlying unitary group.",
+      "hypotheses": "The size is a natural number at least three, with equally many modes and indistinguishable photons and one input photon per mode. The discrete Fourier matrix uses that shared size on the Fourier side.",
+      "reviewer": "site-review-A4Spz2Eg9BKOywlAZ35_D1a77UVnjOCwnqRyn4bWNT4",
+      "scope": "The target covers the Appendix D sentence and its ideal input setting. The figure supplies numerical illustrations. The adjacent size monotonicity conjecture and the noisy protocols concern different questions.",
+      "source_statement": "In Appendix D, the authors conjecture that the Haar mean from the second displayed equation of that appendix bounds the ideal heralding rate of the same sized Fourier protocol from above."
+    },
+    "dependencies": "The physical interpretation uses the protocol definitions, the Fourier rate theorem and the Haar integral and closed form in Appendix D. The Lean expression uses Mathlib arithmetic, factorials, finite sums and the rational embedding into the reals.",
+    "domains": "Natural sizes at least three index the comparison. The Fourier sum ranges over all natural indices from zero through the size minus one. The final comparison is in the real numbers.",
+    "nonvacuity": "The three photon protocol meets the size guard and has a well-defined Fourier rate and Haar mean. The denominator in the Haar formula is positive throughout the allowed domain.",
+    "preparer": "site-publication-974531ff131ee4a62a9df4a4f1d2f96633cfa944",
+    "reviewer": "site-review-A4Spz2Eg9BKOywlAZ35_D1a77UVnjOCwnqRyn4bWNT4",
+    "source_sha256": "2652dea59fc225bd878ed6b05160f088e8bcff8e33b127ed3974903f411e58e8",
+    "target_digest": "febc284d3d592cef6d5395cbbb6331c467fd57c55ddb9007ee3740c3c67ad39a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jason Saied",
+      "Jeffrey Marshall",
+      "Namit Anand",
+      "Eleanor G. Rieffel"
+    ],
+    "locator": "Appendix D, page 43, paragraph immediately following Equation D dot Two and accompanying Figure Fourteen",
+    "path": "README.md",
+    "prior_credit": "Saied, Marshall, Anand, and Rieffel proposed the comparison in Appendix D. Their Theorem Three dot Five gives the Fourier rate, and their Appendix D derives the Haar mean rate.",
+    "revision": "974531ff131ee4a62a9df4a4f1d2f96633cfa944",
+    "sha256": "2652dea59fc225bd878ed6b05160f088e8bcff8e33b127ed3974903f411e58e8"
+  },
+  "source_digest": "2652dea59fc225bd878ed6b05160f088e8bcff8e33b127ed3974903f411e58e8",
+  "sources": {
+    "README.md": {
+      "sha256": "2652dea59fc225bd878ed6b05160f088e8bcff8e33b127ed3974903f411e58e8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    let fourierRate : ℚ :=\n      ((-1 : ℚ) / (n : ℚ)) ^ (n - 1) * (Nat.factorial (n - 1) : ℚ) *\n        Finset.sum (Finset.range n) (fun t =>\n          ((n : ℚ) - (t : ℚ)) * (-(n : ℚ)) ^ t / (Nat.factorial t : ℚ))\n    (fourierRate : ℝ) ≤ 1 / (4 * (1 - 1 / (2 * (n : ℝ))))\n",
+    "state": "preparing",
+    "target_digest": "febc284d3d592cef6d5395cbbb6331c467fd57c55ddb9007ee3740c3c67ad39a"
+  },
+  "target_id": "proposition"
+}
