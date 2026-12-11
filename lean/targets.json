@@ -24,6 +24,30 @@
           "value": "逐一比较论文协议范围内同一规模的 Haar 平均理想预示率和离散 Fourier 理想预示率。原猜想的上界在规模三时失效。"
         }
       },
+      "review": {
+        "boundary_cases": "At size three, the Fourier sum is three halves and its prefactor is two ninths. The Fourier rate is one third and the Haar mean is three tenths. Their positive difference is one thirtieth.",
+        "correspondence": {
+          "conclusion": "At every allowed common size, the Fourier ideal heralding probability is asserted to be at most the Haar mean ideal heralding probability. The Lean proposition uses the same non-strict order.",
+          "correspondence": "The Fourier finite sum in the theorem is computed over the rationals and embedded in the reals. The Haar closed form is taken in the reals, and both rates are evaluated at the natural number bound by the same universal quantifier.",
+          "definitions": "An ideal Fourier pattern has one photon in output mode zero and a nonzero transition amplitude from the all ones Fock input. The Haar mean averages the probability of the same single occupancy under normalized Haar measure on the underlying unitary group.",
+          "hypotheses": "The size is a natural number at least three, with equally many modes and indistinguishable photons and one input photon per mode. The discrete Fourier matrix uses that shared size on the Fourier side.",
+          "reviewer": "site-review-A4Spz2Eg9BKOywlAZ35_D1a77UVnjOCwnqRyn4bWNT4",
+          "scope": "The target covers the Appendix D sentence and its ideal input setting. The figure supplies numerical illustrations. The adjacent size monotonicity conjecture and the noisy protocols concern different questions.",
+          "source_statement": "In Appendix D, the authors conjecture that the Haar mean from the second displayed equation of that appendix bounds the ideal heralding rate of the same sized Fourier protocol from above."
+        },
+        "dependencies": "The physical interpretation uses the protocol definitions, the Fourier rate theorem and the Haar integral and closed form in Appendix D. The Lean expression uses Mathlib arithmetic, factorials, finite sums and the rational embedding into the reals.",
+        "domains": "Natural sizes at least three index the comparison. The Fourier sum ranges over all natural indices from zero through the size minus one. The final comparison is in the real numbers.",
+        "evidence": {
+          "audit_sha256": "f59cefd40079381678fac79c793a8920710031f07e75980b8cee9e92466fce3f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a6e9e1e69794de728c6a7eb765b0d7c21c484ef914737644c8f5223ec3cf1131"
+        },
+        "nonvacuity": "The three photon protocol meets the size guard and has a well-defined Fourier rate and Haar mean. The denominator in the Haar formula is positive throughout the allowed domain.",
+        "preparer": "site-publication-974531ff131ee4a62a9df4a4f1d2f96633cfa944",
+        "reviewer": "site-review-A4Spz2Eg9BKOywlAZ35_D1a77UVnjOCwnqRyn4bWNT4",
+        "source_sha256": "2652dea59fc225bd878ed6b05160f088e8bcff8e33b127ed3974903f411e58e8",
+        "target_digest": "febc284d3d592cef6d5395cbbb6331c467fd57c55ddb9007ee3740c3c67ad39a"
+      },
       "source": {
         "authors": [
           "Jason Saied",
@@ -37,7 +61,7 @@
         "revision": "974531ff131ee4a62a9df4a4f1d2f96633cfa944",
         "sha256": "2652dea59fc225bd878ed6b05160f088e8bcff8e33b127ed3974903f411e58e8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "febc284d3d592cef6d5395cbbb6331c467fd57c55ddb9007ee3740c3c67ad39a"
     }
   }
